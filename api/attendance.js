@@ -1,6 +1,7 @@
 import { assertSameOrigin, getGroups, readRecord, requireDate, requireGroup, sendJson, writeAudit, writeRecord } from './lib/store.js';
 
 const allowedStatuses = new Set(['P', 'A', 'R']);
+const allowedAttendanceStatuses = new Set([...allowedStatuses, '17', '19', 'Mer 19']);
 
 function pathnameFor(date, groupId) { return `attendance/${date}/${groupId}.json`; }
 
@@ -21,7 +22,7 @@ function normalizeRecord(input, roster, previousRecord) {
   const attendance = Object.entries(input.attendance)
     .filter(([, status]) => status !== undefined && status !== '')
     .map(([athleteId, status]) => {
-      if (!allowedAthletes.has(athleteId) || !allowedStatuses.has(status)) throw new Error('Presenza non valida.');
+      if (!allowedAthletes.has(athleteId) || !allowedAttendanceStatuses.has(status)) throw new Error('Presenza non valida.');
       return { athleteId, status };
     });
   for (const entry of previousRecord?.attendance || []) {
