@@ -26,6 +26,7 @@ const request = { method: 'POST', headers: {}, body: { date: '2026-11-20', group
 assert.equal((await handler(request, {})).status, 200);
 assert.equal(written, 1);
 request.body.attendance.Atleta = 'Mer 19';
+request.body.extras = [{ name: 'Atleta extra', type: 'Extra', status: 'P' }];
 assert.equal((await handler(request, {})).status, 200);
 assert.equal(written, 2);
 request.body.version = 'versione-vecchia';

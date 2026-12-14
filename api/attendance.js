@@ -33,7 +33,7 @@ function normalizeRecord(input, roster, previousRecord) {
   if (extras.length > 25) throw new Error('Troppi atleti extra.');
   const normalizedExtras = extras.map((extra) => {
     if (!extra || typeof extra.name !== 'string' || !/\S/.test(extra.name) || extra.name.length > 100) throw new Error('Nome extra non valido.');
-    if (!['Prova', 'Recupero'].includes(extra.type) || !allowedStatuses.has(extra.status)) throw new Error('Atleta extra non valido.');
+    if (!['Extra', 'Prova', 'Recupero'].includes(extra.type) || !allowedStatuses.has(extra.status)) throw new Error('Atleta extra non valido.');
     return { name: extra.name.trim(), type: extra.type, status: extra.status };
   });
   return { date, group, staff, attendance, extras: normalizedExtras, oneOffAthletes: previousRecord?.oneOffAthletes || [] };
