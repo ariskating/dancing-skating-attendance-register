@@ -25,7 +25,7 @@ const handler = module.namespace.default;
 const request = { method: 'POST', headers: {}, body: { date: '2026-11-20', groupId: group.id, staff: [], attendance: { Atleta: 'P', 'Atleta occasionale': '19' }, extras: [], version: 'versione-1' } };
 assert.equal((await handler(request, {})).status, 200);
 assert.equal(written, 1);
-request.body.attendance.Atleta = 'Mer 19';
+request.body.attendance.Atleta = 'saggio';
 request.body.extras = [{ name: 'Atleta extra', type: 'Extra', status: 'P' }, { name: 'Atleta saggio', type: 'Prove saggio', status: 'P' }];
 assert.equal((await handler(request, {})).status, 200);
 assert.equal(written, 2);

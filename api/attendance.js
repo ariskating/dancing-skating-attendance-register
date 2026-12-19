@@ -1,7 +1,7 @@
 import { assertSameOrigin, getGroups, readRecord, requireDate, requireGroup, sendJson, writeAudit, writeRecord } from './lib/store.js';
 
 const allowedStatuses = new Set(['P', 'A', 'R']);
-const allowedAttendanceStatuses = new Set([...allowedStatuses, '17', '19', 'Mer 19']);
+const allowedAttendanceStatuses = new Set([...allowedStatuses, '17', '19', 'Mer 19', 'saggio']);
 
 function pathnameFor(date, groupId) { return `attendance/${date}/${groupId}.json`; }
 

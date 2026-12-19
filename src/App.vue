@@ -12,9 +12,9 @@ const fallbackGroups = [
   { id: 'sab-16', day: 6, venue: 'EUR', label: 'Sabato · Master 16:00', coaches: ['Allenatore 1', 'Allenatore 3'], names: ['Atleta 02', 'Atleta 04', 'Atleta 10', 'Atleta 11'] },
 ];
 const days = [{ id: 1, name: 'LUN', place: 'Tito' }, { id: 2, name: 'MAR', place: 'EUR' }, { id: 3, name: 'MER', place: 'Tito' }, { id: 4, name: 'GIO', place: 'Tito' }, { id: 5, name: 'VEN', place: 'EUR' }, { id: 6, name: 'SAB', place: 'EUR' }];
-const statusText = { P: 'P', A: 'A', R: '☔', '17': '17', '19': '19', 'Mer 19': 'Mer 19' };
+const statusText = { P: 'P', A: 'A', R: '☔', '17': '17', '19': '19', 'Mer 19': 'Mer 19', saggio: 'saggio' };
 const holidayDates = new Set(['2026-12-07', '2026-12-08']);
-const alternateTimes = new Set(['17', '19', 'Mer 19']);
+const alternateTimes = new Set(['17', '19', 'Mer 19', 'saggio']);
 const monthNames = ['Ottobre', 'Novembre', 'Dicembre'];
 const now = new Date();
 const year = ref(now.getFullYear());
